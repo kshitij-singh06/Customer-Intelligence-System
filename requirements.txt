@@ -1,8 +1,8 @@
-<<<<<<< HEAD
 # Core Data Science
 pandas>=1.5.0
 numpy>=1.23.0
 scipy>=1.9.0
+openpyxl>=3.0.0
 
 # Machine Learning
 scikit-learn>=1.1.0
@@ -21,15 +21,3 @@ streamlit>=1.25.0
 
 # Model Interpretability
 shap>=0.42.0
-
-# Excel Support
-openpyxl>=3.0.0
-=======
-streamlit
-pandas
-numpy
-scikit-learn
-xgboost
-lightgbm
-joblib
->>>>>>> 7280125e493f1d43388fc483f697729f85ca0a19
