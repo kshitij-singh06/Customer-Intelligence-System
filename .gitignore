@@ -113,13 +113,14 @@ Thumbs.db
 # Project specific
 customer_intelligence_system/data/raw/*.xlsx
 customer_intelligence_system/data/raw/*.csv
-*.pkl
 *.joblib
 LICENSE
 RESUME_CONTENT.md
 
-# Keep the models folder structure but ignore large files
-# !customer_intelligence_system/models/.gitkeep
+# Allow model pkl files (needed for Streamlit Cloud deployment)
+# But ignore pkl files in other locations like venv
+!customer_intelligence_system/models/*.pkl
+!models/*.pkl
 
 # Streamlit
 .streamlit/
