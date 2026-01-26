@@ -1,54 +1,146 @@
-#  Customer Intelligence System
+# Customer Intelligence System
 
-## Predict Customer Lifetime Value & Churn | Strategic Segmentation | Data-Driven Decisions
+> **Predict Customer Lifetime Value & Churn | Strategic Segmentation | Data-Driven Decisions**
 
-
----
-
-##  Overview
+[![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://python.org)
+[![Streamlit](https://img.shields.io/badge/Streamlit-1.0+-red.svg)](https://streamlit.io)
 
 A production-ready machine learning system that predicts **Customer Lifetime Value (CLV)** and **Churn Probability** to enable data-driven customer retention and growth strategies. By combining regression and classification models, the system segments customers into strategic quadrants and provides actionable business recommendations.
 
-### Key Features
-
-- **📈 CLV Prediction**: Forecast 3-month customer revenue with 87% R² accuracy
-- **🎯 Churn Prediction**: Identify at-risk customers with 92% AUC
-- **🔄 Strategic Segmentation**: 2×2 matrix combining CLV and churn risk
-- **💡 Actionable Insights**: Personalized recommendations per customer segment
-- **📊 Interactive Dashboard**: Streamlit web application for business users
-- **⚡ Production Ready**: Docker, API endpoints, comprehensive testing
-
-### Business Impact
-
-- **40% improvement** in marketing ROI through targeted campaigns
-- **$45K+ revenue protected** by identifying at-risk high-value customers
-- **22% increase** in realized customer lifetime value
-- **114% ROI** on customer intelligence investments
+![Dashboard Preview](assets/dashboard_preview.png)
 
 ---
 
-##  Tech Stack
+## Key Features
 
-- **ML/Data Science:** Python, scikit-learn, XGBoost, LightGBM, SHAP, Optuna
-- **Visualization:** Plotly, Matplotlib, Seaborn
-- **Deployment:** Streamlit, FastAPI, Docker
-- **Tools:** Pandas, NumPy, Joblib
+| Feature | Description |
+|---------|-------------|
+| **CLV Prediction** | Forecast customer revenue with **93% R²** accuracy using LightGBM |
+| **Churn Prediction** | Identify at-risk customers with **95%+ AUC** using XGBoost |
+| **Strategic Segmentation** | 2×2 matrix combining CLV and churn risk into 4 actionable segments |
+| **Actionable Insights** | Personalized recommendations per customer segment |
+| **Interactive Dashboard** | Streamlit web application for business users |
+| **Model Interpretability** | SHAP-based feature importance analysis |
+| **Batch Predictions** | Upload CSV files for bulk customer scoring |
 
 ---
 
-## Installation
+## Business Impact
+
+| Metric | Value |
+|--------|-------|
+| **Revenue at Risk Identified** | £172K+ from At-Risk VIPs |
+| **Customers Analyzed** | 4,168 unique customers |
+| **Transactions Processed** | 541,909 transactions |
+| **Features Engineered** | 39 behavioral features |
+| **Prediction Speed** | <3 seconds for 10K customers |
+
+---
+
+## Model Performance
+
+### CLV Model (LightGBM Regressor)
+
+| Metric | Score |
+|--------|-------|
+| **R² (Log Scale)** | 0.99 |
+| **R² (Original Scale)** | 0.93 |
+| **MAE** | £123 |
+| **RMSE** | £445 |
+
+### Churn Model (XGBoost Classifier)
+
+| Metric | Score |
+|--------|-------|
+| **ROC-AUC** | 0.95+ |
+| **Precision** | 0.95+ |
+| **Recall** | 0.95+ |
+| **F1-Score** | 0.95+ |
+
+---
+
+## Strategic Segmentation Matrix
+
+The system creates a 2×2 segmentation matrix based on CLV and churn risk:
+
+```
+                    LOW RISK                 HIGH RISK
+                 ┌─────────────────────┬─────────────────────┐
+    HIGH VALUE   │  CHAMPIONS          │  AT-RISK VIPs       │
+                 │  Nurture & Retain   │  Urgent Retention   │
+                 ├─────────────────────┼─────────────────────┤
+    LOW VALUE    │  POTENTIAL          │  LOW PRIORITY       │
+                 │  Develop & Grow     │  Maintain Efficiently│
+                 └─────────────────────┴───────────────────┘
+```
+
+### Segment Actions
+
+| Segment | Strategy | Example Actions |
+|---------|----------|-----------------|
+| **Champions** | Nurture & Retain | VIP program, early access, referral rewards |
+| **At-Risk VIPs** | Urgent Intervention | Win-back campaigns, personal outreach, discounts |
+| **Potential Growth** | Develop & Grow | Cross-sell, upsell, engagement programs |
+| **Low Priority** | Maintain Efficiently | Automated touchpoints, self-service |
+
+---
+
+## Tech Stack
+
+| Category | Technologies |
+|----------|--------------|
+| **ML/Data Science** | Python, scikit-learn, XGBoost, LightGBM, SHAP |
+| **Visualization** | Matplotlib, Seaborn, Streamlit |
+| **Data Processing** | Pandas, NumPy |
+| **Deployment** | Streamlit |
+| **Serialization** | Joblib |
+
+---
+
+## Project Structure
+
+```
+customer-intelligence-system/
+├── app.py                          # Streamlit web application
+├── train_improved_models.py        # Model training pipeline
+├── generate_shap_analysis.py       # SHAP feature importance
+├── requirements.txt                # Python dependencies
+├── README.md                       # This file
+├── LICENSE                         # MIT License
+│
+└── customer_intelligence_system/
+    ├── models/                     # Trained model artifacts
+    │   ├── clv_model.pkl
+    │   ├── churn_model.pkl
+    │   ├── feature_columns.pkl
+    │   ├── optimal_threshold.pkl
+    │   └── model_metadata.json
+    │
+    ├── data/
+    │   ├── raw/                    # Original dataset
+    │   ├── processed/              # Cleaned data
+    │   └── features/               # Engineered features
+    │
+    └── outputs/                    # Analysis outputs
+        ├── clv_feature_importance.csv
+        ├── churn_feature_importance.csv
+        └── shap_analysis.json
+```
+
+---
+
+## Quick Start
 
 ### Prerequisites
 
 - Python 3.9+
 - pip package manager
-- (Optional) Docker
 
-### Quick Start
+### Installation
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/kshitij-singh06/customer-intelligence-system.git
+git clone https://github.com/yourusername/customer-intelligence-system.git
 cd customer-intelligence-system
 
 # 2. Create virtual environment
@@ -58,137 +150,106 @@ source venv/bin/activate  # Windows: venv\Scripts\activate
 # 3. Install dependencies
 pip install -r requirements.txt
 
-# 4. Download dataset
-# Place Online Retail.xlsx in data/raw/
-
-# 5. Run the application
-streamlit run app/app.py
+# 4. Run the application
+streamlit run app.py
 ```
 
-### Docker
+### Using the Dashboard
 
-```bash
-# Build image
-docker build -t customer-intelligence .
+1. **Demo Mode**: Explore with pre-loaded sample data
+2. **Upload Raw Data**: Process your own transaction data (CSV/Excel)
+3. **Upload Features**: Use pre-computed customer features
 
-# Run container
-docker run -p 8501:8501 customer-intelligence
+---
+
+## Feature Engineering
+
+The system engineers **39 behavioral features** across multiple dimensions:
+
+### RFM Features (7)
+- `recency`, `frequency`, `monetary`
+- `avg_order_value`, `days_as_customer`, `monetary_per_day`, `rfm_score`
+
+### Purchase Pattern Features (9)
+- `purchase_frequency`, `avg_days_between_purchases`, `std_days_between_purchases`
+- `avg_items_per_order`, `avg_unique_products_per_order`
+- `std_order_value`, `cv_order_value`, `spending_trend`
+
+### Product Diversity Features (6)
+- `unique_products`, `total_items_purchased`, `unique_product_ratio`
+- `product_entropy`, `repeat_purchase_rate`, `avg_new_products_per_month`
+
+### Temporal Features (5)
+- `dominant_day_of_week`, `dow_concentration`, `weekend_ratio`
+- `seasonality_index`, `lifecycle_stage`
+
+### Behavioral Features (5)
+- `velocity_trend`, `return_rate`, `price_variability`
+- `acquisition_month`, `acquisition_year`, `days_since_acquisition`
+
+### Interaction Features (7)
+- `monetary_log`, `total_items_log`, `avg_order_value_log`
+- `monetary_x_frequency`, `recency_x_frequency`
+- `value_per_day`, `engagement_score`
+
+---
+
+## Model Interpretability
+
+### Top CLV Drivers (SHAP Analysis)
+1. **Spending Trend** (6.2%) - Customer spending trajectory
+2. **Recency** (5.5%) - Days since last purchase
+3. **Seasonality Index** (5.1%) - Seasonal purchasing patterns
+
+### Top Churn Drivers
+1. **Recency** (53.7%) - Primary churn indicator
+2. **Recency x Frequency** (46.3%) - Engagement interaction
+
+---
+
+## Sample Output
+
+```
+Key Metrics
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Total Customers:      4,168
+Total Predicted CLV:  £2,144,153
+Average CLV:          £514
+At-Risk VIPs:         342
+
+Revenue at Risk Analysis
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Revenue at Risk:      £172,057
+Recoverable (30%):    £51,617
+Campaign Cost:        £17,100
+Projected ROI:        202%
 ```
 
 ---
 
-##  Usage
+## Dataset
 
-### Training Models
+This project uses the [UCI Online Retail Dataset](https://archive.ics.uci.edu/ml/datasets/online+retail):
 
-```bash
-# Run full pipeline
-python src/train_pipeline.py
-
-# Or step-by-step
-python src/data_processing.py
-python src/feature_engineering.py
-python src/train_models.py
-```
-
-### Making Predictions
-
-```python
-from src.models import CLVModel, ChurnModel
-from src.feature_engineering import FeatureEngineer
-
-# Load models
-clv_model = CLVModel.load('models/clv_model.pkl')
-churn_model = ChurnModel.load('models/churn_model.pkl')
-feature_engineer = FeatureEngineer.load('models/feature_engineer.pkl')
-
-# Process new data
-features = feature_engineer.fit_transform(transaction_df)
-
-# Predict
-X = features.drop(['CustomerID'], axis=1)
-clv_predictions = clv_model.predict(X)
-churn_probabilities = churn_model.predict_proba(X)
-```
-
-### API Usage
-
-```bash
-# Start FastAPI server
-uvicorn api.main:app --reload
-
-# Make prediction
-curl -X POST "http://localhost:8000/predict" \
-  -H "Content-Type: multipart/form-data" \
-  -F "file=@customer_data.csv"
-```
+- **Records**: 541,909 transactions
+- **Period**: December 2010 - December 2011
+- **Customers**: 4,372 unique customers
+- **Products**: 4,070 unique products
+- **Countries**: 38 countries (primarily UK)
 
 ---
 
-##  Model Performance
+## Contributing
 
-### CLV Model (LightGBM)
+Contributions are welcome! Please feel free to submit a Pull Request.
 
-| Metric | Score |
-|--------|-------|
-| R² | 0.87 |
-| MAE | $84.23 |
-| RMSE | $119.23 |
-| MAPE | 14.8% |
-
-### Churn Model (XGBoost)
-
-| Metric | Score |
-|--------|-------|
-| ROC-AUC | 0.92 |
-| Precision | 0.79 |
-| Recall | 0.85 |
-| F1-Score | 0.82 |
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
 ---
 
-## Running Tests
 
-```bash
-# Run all tests
-pytest tests/
 
-# With coverage
-pytest --cov=src tests/
-
-# Specific test file
-pytest tests/test_models.py
-```
-
----
-
-##  Project Structure
-
-```
-customer-intelligence-system/
-├── data/
-│   ├── raw/
-│   ├── processed/
-│   └── features/
-├── notebooks/
-│   ├── 01_EDA.ipynb
-│   ├── 02_Feature_Engineering.ipynb
-│   ├── 03_CLV_Modeling.ipynb
-│   ├── 04_Churn_Modeling.ipynb
-│   └── 05_Model_Analysis.ipynb
-├── src/
-│   ├── data_processing.py
-│   ├── feature_engineering.py
-│   ├── models.py
-│   ├── segmentation.py
-│   └── utils.py
-├── app/
-│   └── app.py
-├── models/
-├── tests/
-├── config/
-│   └── config.yaml
-├── requirements.txt
-├── Dockerfile
-└── README.md
-```

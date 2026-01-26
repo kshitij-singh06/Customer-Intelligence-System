@@ -1,0 +1,35 @@
+<<<<<<< HEAD
+# Core Data Science
+pandas>=1.5.0
+numpy>=1.23.0
+scipy>=1.9.0
+
+# Machine Learning
+scikit-learn>=1.1.0
+xgboost>=1.7.0
+lightgbm>=3.3.0
+
+# Model Persistence
+joblib>=1.2.0
+
+# Visualization
+matplotlib>=3.6.0
+seaborn>=0.12.0
+
+# Web Application
+streamlit>=1.25.0
+
+# Model Interpretability
+shap>=0.42.0
+
+# Excel Support
+openpyxl>=3.0.0
+=======
+streamlit
+pandas
+numpy
+scikit-learn
+xgboost
+lightgbm
+joblib
+>>>>>>> 7280125e493f1d43388fc483f697729f85ca0a19

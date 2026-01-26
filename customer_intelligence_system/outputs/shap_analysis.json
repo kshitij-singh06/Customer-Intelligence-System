@@ -1,0 +1,106 @@
+{
+  "clv": [
+    {
+      "feature": "monetary",
+      "importance": 192.64993011776545,
+      "pct": 44.60819431696274
+    },
+    {
+      "feature": "total_items_purchased",
+      "importance": 74.54065172795147,
+      "pct": 17.25992775995756
+    },
+    {
+      "feature": "spending_trend",
+      "importance": 60.80740260245805,
+      "pct": 14.079986582616968
+    },
+    {
+      "feature": "recency",
+      "importance": 58.928292611488,
+      "pct": 13.644877659562091
+    },
+    {
+      "feature": "rfm_score",
+      "importance": 31.19202999011726,
+      "pct": 7.222531220691933
+    },
+    {
+      "feature": "monetary_per_day",
+      "importance": 3.6329497933797135,
+      "pct": 0.8412114669742482
+    },
+    {
+      "feature": "seasonality_index",
+      "importance": 1.716151104007117,
+      "pct": 0.3973757056544088
+    },
+    {
+      "feature": "avg_order_value",
+      "importance": 1.594061662291236,
+      "pct": 0.3691058301513018
+    },
+    {
+      "feature": "days_as_customer",
+      "importance": 1.2800369814018608,
+      "pct": 0.2963932474014797
+    },
+    {
+      "feature": "velocity_trend",
+      "importance": 1.0297369782431876,
+      "pct": 0.2384361478499089
+    }
+  ],
+  "churn": [
+    {
+      "feature": "recency",
+      "importance": 0.47069424390792847,
+      "pct": 47.06942367553711
+    },
+    {
+      "feature": "rfm_score",
+      "importance": 0.39204442501068115,
+      "pct": 39.20444107055664
+    },
+    {
+      "feature": "lifecycle_stage",
+      "importance": 0.10128393024206161,
+      "pct": 10.128393173217773
+    },
+    {
+      "feature": "days_since_acquisition",
+      "importance": 0.007386107929050922,
+      "pct": 0.7386108040809631
+    },
+    {
+      "feature": "acquisition_month",
+      "importance": 0.0064281318336725235,
+      "pct": 0.6428132057189941
+    },
+    {
+      "feature": "days_as_customer",
+      "importance": 0.004851098638027906,
+      "pct": 0.4851098656654358
+    },
+    {
+      "feature": "monetary",
+      "importance": 0.0035168847534805536,
+      "pct": 0.3516884744167328
+    },
+    {
+      "feature": "std_days_between_purchases",
+      "importance": 0.0028564936947077513,
+      "pct": 0.2856493592262268
+    },
+    {
+      "feature": "purchase_frequency",
+      "importance": 0.0024052453227341175,
+      "pct": 0.2405245304107666
+    },
+    {
+      "feature": "price_variability",
+      "importance": 0.0017026878194883466,
+      "pct": 0.17026878893375397
+    }
+  ]
+}
